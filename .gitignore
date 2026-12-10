@@ -19,10 +19,19 @@
 
 # production
 /build
+/dist
+
+# local caches and test output
+/.turbo/
+/node_modules/.cache/
+/playwright-report/
+/test-results/
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
 
 # debug
 npm-debug.log*
@@ -32,6 +41,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!.env.*.example
 
 # vercel
 .vercel
