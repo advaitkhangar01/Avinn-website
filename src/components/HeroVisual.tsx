@@ -8,10 +8,10 @@ import {
   Mic,
   Search,
   Code2,
-  FileText,
   Image as ImageIcon,
   WifiOff,
   CheckCircle2,
+  Paperclip,
 } from "lucide-react";
 
 export default function HeroVisual() {
@@ -66,11 +66,10 @@ export default function HeroVisual() {
 
             {[
               { icon: MessageSquare, label: "Chat AI", active: true },
+              { icon: ImageIcon, label: "Image Q&A", active: false },
               { icon: Mic, label: "Voice Mode", active: false },
               { icon: Search, label: "PC Search", active: false },
               { icon: Code2, label: "Code Assist", active: false },
-              { icon: FileText, label: "Doc Gen", active: false },
-              { icon: ImageIcon, label: "Image Gen", active: false },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -94,41 +93,48 @@ export default function HeroVisual() {
 
           {/* Main Chat Workspace */}
           <div className="p-3.5 flex flex-col justify-between bg-[#0D121B]">
-            <div className="space-y-2.5 pr-12">
+            <div className="space-y-2 pr-12">
               <div className="text-[11px] font-semibold text-[#E8F2FF]">
-                Intelligence Without Internet
+                AI Image Interpretation
               </div>
-              <div className="space-y-1.5 text-[10px] leading-relaxed text-[rgba(232,242,255,0.72)]">
-                <div className="flex items-start gap-1.5">
-                  <span className="text-[#6EC8FF] font-semibold">•</span>
-                  <span>
-                    <strong className="text-[#E8F2FF]">PC Search:</strong>{" "}
-                    Indexed 1,420 local project files
-                  </span>
+
+              {/* User message with image attachment */}
+              <div className="rounded-lg border border-[rgba(232,242,255,0.12)] bg-[#111824] p-2 space-y-1.5">
+                <div className="flex items-center gap-2 rounded bg-[#0B0F16] border border-[rgba(110,200,255,0.28)] px-2 py-1">
+                  <div className="w-5 h-5 rounded bg-[rgba(110,200,255,0.14)] flex items-center justify-center shrink-0">
+                    <ImageIcon size={11} className="text-[#6EC8FF]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[9px] font-medium text-[#E8F2FF] truncate">
+                      site-photo.png
+                    </div>
+                    <div className="text-[8px] text-[rgba(232,242,255,0.5)]">
+                      Attached image
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-start gap-1.5">
-                  <span className="text-[#6EC8FF] font-semibold">•</span>
-                  <span>
-                    <strong className="text-[#E8F2FF]">Coding Assist:</strong>{" "}
-                    Refactored auth module offline
-                  </span>
+                <div className="text-[9.5px] text-[rgba(232,242,255,0.85)] leading-snug">
+                  What does this image show?
                 </div>
-                <div className="flex items-start gap-1.5">
-                  <span className="text-[#6EC8FF] font-semibold">•</span>
-                  <span>
-                    <strong className="text-[#E8F2FF]">Docs & Images:</strong>{" "}
-                    Local spec &amp; diagram generated
-                  </span>
-                </div>
+              </div>
+
+              {/* Assistant interpretation response */}
+              <div className="rounded-lg border border-[rgba(110,200,255,0.22)] bg-[rgba(110,200,255,0.06)] px-2.5 py-1.5 text-[9.5px] leading-relaxed text-[rgba(232,242,255,0.8)]">
+                <strong className="text-[#6EC8FF]">Avinn:</strong> Shows a
+                local network rack with 3 active status LEDs and labeled patch
+                cables.
               </div>
             </div>
 
             {/* Prompt Bar */}
             <div className="mt-2 rounded-lg border border-[rgba(232,242,255,0.12)] bg-[#111824] px-2.5 py-1.5 flex items-center justify-between pr-16">
-              <span className="text-[10px] text-[rgba(232,242,255,0.45)]">
-                Ask Avinn offline...
+              <span className="text-[10px] text-[rgba(232,242,255,0.45)] truncate">
+                Attach image or ask Avinn...
               </span>
-              <Mic size={11} className="text-[#6EC8FF]" />
+              <div className="flex items-center gap-1.5 shrink-0">
+                <Paperclip size={11} className="text-[#6EC8FF]" />
+                <Mic size={11} className="text-[#6EC8FF]" />
+              </div>
             </div>
           </div>
         </div>
@@ -158,7 +164,7 @@ export default function HeroVisual() {
         </div>
 
         <div className="space-y-1.5 my-1">
-          {["Conversational AI", "Voice Mode", "PC Search", "Image Gen"].map(
+          {["Conversational AI", "Image Q&A", "Voice Mode", "PC Search"].map(
             (tool) => (
               <div
                 key={tool}

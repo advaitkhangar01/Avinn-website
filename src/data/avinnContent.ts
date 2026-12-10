@@ -57,38 +57,38 @@ export interface RelatedFeature {
 }
 
 export const AVINN_STATS: StatItem[] = [
-  { value: "0 bytes", label: "leave your device" },
-  { value: "100%", label: "offline intelligence without internet" },
-  { value: "6 core tools", label: "chat, voice, PC search, code, docs, images" },
+  { value: "On-device", label: "local AI processing architecture" },
+  { value: "Offline-first", label: "chat & vision without cloud AI" },
+  { value: "Local Vision", label: "AI image interpretation with vision models" },
   { value: "₹5,000", label: "one-time license, no subscription" },
 ];
 
 export const MARQUEE_ITEMS: string[] = [
   "Conversational AI",
+  "AI Image Interpretation",
+  "Local Image Understanding",
+  "Offline AI Assistant",
+  "Private Desktop AI",
+  "Local AI Chatbot",
   "Voice Interaction",
   "Intelligent PC Search",
   "Coding Assistance",
-  "Document Generation",
-  "AI Image Generation",
-  "Local Speech-to-Text",
-  "Offline Code Copilot",
-  "Private File Indexing",
-  "Zero Cloud Telemetry",
-  "Local Diffusion Engine",
-  "Instant Doc Drafting",
+  "Vision Model Support",
+  "On-Device Processing",
+  "One-Time License",
 ];
 
 export const WHAT_IS_CARDS: FeatureCard[] = [
   {
     title: "Works offline",
     description:
-      "Avinn runs directly on your own hardware. Chat, speak, search your PC, and generate documents or images with zero internet connection.",
+      "Avinn runs directly on your own hardware. Chat with your local AI assistant and interpret supported images without relying on cloud-based AI services.",
     iconKey: "offline",
   },
   {
-    title: "All-in-one local suite",
+    title: "AI Image Interpretation",
     description:
-      "Conversational AI, voice interaction, intelligent PC search, coding assistance, document generation, and AI image generation in one app.",
+      "Share an image with Avinn and interact with your local AI assistant to understand its visual contents, powered by your installed vision model.",
     iconKey: "shield",
   },
   {
@@ -103,41 +103,41 @@ export const HOW_IT_WORKS_ROWS: HowRow[] = [
   {
     title: "Installed locally on your machine",
     description:
-      "Download Avinn once and index your workspace locally. Models, voice engines, and search indexes stay on your drive, ready anytime — even offline.",
+      "Download Avinn once and set up your local models on your drive. Your assistant and supported vision models stay on your computer, ready anytime — even offline.",
     visualKey: "storage",
   },
   {
     title: "Runs on your CPU and GPU",
     description:
-      "From conversational AI and voice interaction to coding assistance, document generation, and AI image generation, every task computes locally on your hardware.",
+      "From conversational AI to local image interpretation, tasks compute directly on your hardware without sending prompts or image attachments to cloud AI services.",
     reversed: true,
     visualKey: "compute",
   },
   {
-    title: "Nothing leaks out",
+    title: "Built for local processing",
     description:
-      "Your prompts, voice recordings, local PC search queries, source code, and generated files never leave your computer. Intelligence without internet, end to end.",
+      "Avinn is designed to keep your conversations and image interpretation workflows within your local processing environment, without depending on external cloud AI APIs.",
     visualKey: "airgap",
   },
 ];
 
 export const AVINN_VS_LIST: string[] = [
-  "Works 100% offline — intelligence without internet",
-  "Conversational AI, voice, PC search, code, docs & images",
+  "Offline-first desktop AI assistant",
+  "Conversational AI & AI image interpretation",
   "₹5,000 one-time purchase — no monthly subscription",
-  "No rate limits or usage caps",
-  "Your files and prompts never leave your PC",
+  "No cloud rate limits or message caps",
+  "Local inference without cloud-based AI services",
   "Works on flights, air-gapped networks, and remote sites",
-  "Fast local indexing across your documents",
+  "Attach supported images and ask visual questions",
   "Complete ownership of your local workspace",
 ];
 
 export const CLOUD_VS_LIST: string[] = [
   "Requires a constant internet connection",
-  "Prompts and files are sent to external servers",
+  "Prompts and uploaded images are sent to external servers",
   "Ongoing monthly subscriptions across multiple tools",
   "Strict rate limits and message caps",
-  "Separate apps needed for search, code, docs, and images",
+  "Separate cloud accounts needed for chat and vision Q&A",
   "Stops working the moment Wi-Fi drops",
   "Cloud vendor terms and data retention policies",
   "Recurring cost every single month",
@@ -148,21 +148,21 @@ export const THREE_STEPS: StepItem[] = [
     step: "Step 1",
     title: "Install Avinn",
     description:
-      "Get Avinn for ₹5,000 and install the native local suite on your computer. No cloud account required.",
+      "Get Avinn for ₹5,000 and install the native local desktop application on your computer. No cloud AI account required.",
     visualKey: "install",
   },
   {
     step: "Step 2",
-    title: "Choose your capability",
+    title: "Select a local model",
     description:
-      "Switch seamlessly between conversational AI, voice interaction, PC search, coding assistance, document generation, and image generation.",
+      "Use conversational AI or attach a supported image for AI image interpretation with an installed vision model.",
     visualKey: "models",
   },
   {
     step: "Step 3",
     title: "Work completely offline",
     description:
-      "Run everything locally with zero internet dependency. Your chats, files, code, and images stay strictly on your device.",
+      "Interact with your local AI assistant and ask questions about visual content without relying on cloud-based AI services.",
     visualKey: "chat",
   },
 ];
@@ -170,31 +170,31 @@ export const THREE_STEPS: StepItem[] = [
 export const COMPETITOR_ROWS: CompetitorRow[] = [
   {
     capability: "Voice interaction",
-    avinn: "Built-in",
+    avinn: "Supported",
     lmStudio: "No",
     ollama: "No",
     anythingLlm: "Limited",
   },
   {
     capability: "Intelligent PC search",
-    avinn: "Built-in",
+    avinn: "Supported",
     lmStudio: "No",
     ollama: "No",
     anythingLlm: "Workspace RAG",
   },
   {
-    capability: "Coding & document gen",
+    capability: "Coding assistance",
     avinn: "Yes",
     lmStudio: "Chat only",
     ollama: "CLI / API",
     anythingLlm: "Yes",
   },
   {
-    capability: "AI image generation",
-    avinn: "Built-in",
-    lmStudio: "No",
-    ollama: "No",
-    anythingLlm: "No",
+    capability: "AI image interpretation",
+    avinn: "Vision models",
+    lmStudio: "Model dependent",
+    ollama: "CLI / API",
+    anythingLlm: "Model dependent",
   },
   {
     capability: "Pricing model",
@@ -209,15 +209,15 @@ export const PLATFORM_TILES: PlatformTile[] = [
   { title: "Windows", subtitle: "x64 · Native Desktop", iconKey: "windows" },
   { title: "macOS", subtitle: "Apple Silicon & Intel", iconKey: "macos" },
   { title: "Linux", subtitle: "x86_64 · AppImage", iconKey: "linux" },
-  { title: "Voice & Search", subtitle: "Offline Speech & PC Index", iconKey: "voice" },
-  { title: "Docs & Images", subtitle: "Local Generation Suite", iconKey: "image" },
+  { title: "Voice & Search", subtitle: "Local Assistant Tools", iconKey: "voice" },
+  { title: "Image Interpretation", subtitle: "Local Vision Q&A", iconKey: "image" },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What does 'Intelligence Without Internet' mean for Avinn?",
     answer:
-      "Avinn runs all AI workloads directly on your local computer. Once installed, conversational AI, voice interaction, intelligent PC search, coding assistance, document generation, and AI image generation work with zero internet connection.",
+      "Avinn is an offline-first local AI desktop application. Once installed with your local models, you can chat with your assistant and use AI image interpretation without relying on cloud-based AI services.",
     defaultOpen: true,
   },
   {
@@ -226,79 +226,79 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Avinn is priced at ₹5,000 as a one-time purchase. There are no recurring monthly subscriptions, no per-token charges, and no cloud usage caps.",
   },
   {
-    question: "What capabilities are included in Avinn?",
+    question: "Can Avinn understand images?",
     answer:
-      "Avinn includes six core offline capabilities in one unified interface: conversational AI, voice interaction, intelligent PC search, coding assistance, document generation, and AI image generation.",
+      "Avinn supports image interpretation through its local AI capabilities. You can attach a supported image and ask questions about its visual contents. Availability depends on the supported image formats and the capabilities of the installed vision model.",
+    defaultOpen: true,
+  },
+  {
+    question: "Does Avinn generate images?",
+    answer:
+      "No. Avinn focuses on local AI assistance and image interpretation, not AI image generation.",
+  },
+  {
+    question: "Are images processed in the cloud?",
+    answer:
+      "Avinn is designed for local processing on your device using an installed vision model, rather than sending image attachments to cloud-based AI services. Network connections are only involved for website visits, purchases, downloads, updates, or support.",
   },
   {
     question: "How does Intelligent PC Search work offline?",
     answer:
-      "Avinn indexes your selected local folders and documents directly on your machine, allowing you to search by meaning and context without uploading a single file to the cloud.",
+      "Avinn is designed to index selected local folders and documents directly on your machine so you can search by meaning and context without uploading files to cloud AI services.",
   },
   {
     question: "Can I use Avinn for coding assistance?",
     answer:
-      "Yes. Avinn provides offline coding assistance for writing, explaining, refactoring, and debugging code locally while keeping proprietary repositories strictly on your computer.",
+      "Avinn is built to assist with writing, explaining, and debugging code locally while keeping your repositories on your own computer.",
   },
   {
     question: "Does Avinn support voice interaction offline?",
     answer:
-      "Yes. Avinn processes voice commands and speech locally on your device so you can talk to your assistant hands-free without sending audio to remote servers.",
-  },
-  {
-    question: "Can Avinn generate documents and images without internet?",
-    answer:
-      "Yes. Avinn includes built-in local document generation for drafts, reports, and structured notes, alongside local AI image generation running directly on your hardware.",
-  },
-  {
-    question: "Does any data leave my computer?",
-    answer:
-      "No. Every prompt, voice input, PC search query, code snippet, document, and generated image stays on your device. Zero bytes leave your machine.",
+      "Avinn is designed to support local voice interaction on compatible hardware without sending audio to cloud AI servers.",
   },
   {
     question: "Who is Avinn built for?",
     answer:
-      "Avinn is built for developers, writers, researchers, creators, and teams who want reliable AI tools that work anywhere — with full privacy and a predictable ₹5,000 one-time price.",
+      "Avinn is built for developers, writers, researchers, and teams who want a private desktop AI assistant with offline image interpretation and a predictable ₹5,000 one-time price.",
   },
   {
     question: "Do I need an account or cloud API key to use Avinn?",
     answer:
-      "No. Avinn works out of the box on your local machine without requiring cloud API keys or an active internet connection.",
-    defaultOpen: true,
+      "No. Avinn is designed to run on your local machine without requiring cloud AI API keys or an active internet connection for local inference.",
   },
 ];
 
 export const ECOSYSTEM_STRIP: StripItem[] = [
   { title: "Conversational AI", subtitle: "Local chat", href: "#capabilities", iconKey: "chat" },
-  { title: "Voice Mode", subtitle: "Offline speech", href: "#capabilities", iconKey: "mic" },
+  { title: "Image Q&A", subtitle: "Local vision", href: "#capabilities", iconKey: "image" },
+  { title: "Voice Mode", subtitle: "Local speech", href: "#capabilities", iconKey: "mic" },
   { title: "PC Search", subtitle: "Local index", href: "#capabilities", iconKey: "search" },
-  { title: "Code & Docs", subtitle: "Dev & writing", href: "#capabilities", iconKey: "code" },
-  { title: "Image Gen", subtitle: "Local visuals", href: "#capabilities", iconKey: "image" },
+  { title: "Code Assist", subtitle: "Local dev help", href: "#capabilities", iconKey: "code" },
 ];
 
 export const RELATED_FEATURES: RelatedFeature[] = [
   {
+    title: "AI Image Interpretation",
+    description:
+      "Avinn brings visual understanding to your offline AI experience. Attach a supported image and ask questions about what it contains. Get contextual responses from your local AI assistant without relying on cloud-based AI services.",
+    href: "#how",
+  },
+  {
     title: "Voice Interaction",
     description:
-      "Speak naturally to Avinn and get fast local responses without sending audio to the cloud.",
+      "Speak to Avinn and receive local responses without sending audio to cloud AI services.",
     href: "#how",
   },
   {
     title: "Intelligent PC Search",
     description:
-      "Find files, notes, and local documents by meaning across your computer completely offline.",
+      "Find files, notes, and local documents by meaning across your computer in your local environment.",
     href: "#how",
   },
   {
-    title: "Coding & Documents",
+    title: "Coding Assistance",
     description:
-      "Write code, debug locally, and generate structured documents inside one private workspace.",
+      "Write and debug code locally inside a private desktop AI workspace on your own hardware.",
     href: "#steps",
-  },
-  {
-    title: "AI Image Generation",
-    description:
-      "Create custom images directly on your machine with zero cloud queues or internet required.",
-    href: "#platforms",
   },
 ];

@@ -27,8 +27,8 @@ export default function ComparisonMatrix() {
           <h2 className="features-h2">Avinn vs other offline AI apps</h2>
           <p className="features-p-18">
             Developer runners handle text models. Avinn brings conversational
-            AI, voice, PC search, coding, documents, and image generation into
-            one offline suite.
+            AI and local AI image interpretation into one offline-first desktop
+            assistant.
           </p>
         </div>
       </div>

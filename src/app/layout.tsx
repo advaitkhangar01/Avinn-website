@@ -21,20 +21,22 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://avinn.site"),
-  title: "Offline AI for Your Device | Avinn — Intelligence Without Internet",
+  title: "Offline AI Assistant for Your Device | Avinn — Private Desktop AI",
   description:
-    "Avinn is an offline-first local AI workspace with one-time regional pricing. Conversational AI, voice interaction, intelligent PC search, coding assistance, document generation, and AI image generation on your device.",
+    "Avinn is an offline-first local AI chatbot and private desktop AI assistant for Windows and macOS. Interact with your local AI assistant and use offline image interpretation for local image understanding without cloud AI services.",
   openGraph: {
     type: "website",
     siteName: "Avinn",
-    title: "Offline AI for Your Device | Avinn",
-    description: "A private, offline-first AI workspace for your device.",
+    title: "Offline AI Assistant for Your Device | Avinn",
+    description:
+      "A private desktop AI and offline AI assistant with local image interpretation.",
     url: "https://avinn.site/",
   },
   twitter: {
     card: "summary",
-    title: "Offline AI for Your Device | Avinn",
-    description: "A private, offline-first AI workspace for your device.",
+    title: "Offline AI Assistant for Your Device | Avinn",
+    description:
+      "A private desktop AI and offline AI assistant with local image interpretation.",
   },
   robots: { index: true, follow: true },
 };

@@ -1,38 +1,325 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
 import LegalPageChrome from "@/components/LegalPageChrome";
+import { BUSINESS_CONFIG } from "@/data/businessConfig";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Avinn",
-  description: "Review draft of Avinn's proposed privacy notice, prepared 10 December 2026.",
+  description:
+    "Privacy Policy for Avinn (avinn.site), operated by W4Y (Proprietor: Advait Avinash Khangar), explaining website, purchase, payment, and local-AI data boundaries.",
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
     type: "website",
     siteName: "Avinn",
     title: "Privacy Policy | Avinn",
-    description: "Review draft of Avinn's proposed privacy notice.",
+    description:
+      "Privacy Policy for Avinn (avinn.site) by W4Y (Proprietor: Advait Avinash Khangar).",
     url: "https://avinn.site/privacy-policy",
   },
   twitter: { card: "summary", title: "Privacy Policy | Avinn" },
+  robots: { index: true, follow: true },
 };
 
 const sections: LegalSection[] = [
-  { id: "controller", title: "Who is responsible and what this covers", body: <><p>This proposed notice covers the Avinn website at avinn.site and, only to the extent described in a verified release-specific notice, the Avinn desktop application. Avinn is presented as a product operated from Nagpur, Maharashtra, India. The responsible proprietor or legal entity, legal name, address and privacy/grievance contact have not been confirmed. The operator must identify itself and verify the contact route before this notice is published or personal data is collected for a sale.</p><p>This is a draft based on inspection of the Website source code in this repository on 10 December 2026. The desktop Application, hosting account, DNS/CDN, server logs, deployment configuration, email systems, payment provider and other infrastructure were not available for inspection. This notice does not assert that data is or is not collected by those systems.</p></> },
-  { id: "data", title: "Information and data flows observed", body: <><p>An earlier version of this website source contained a newsletter-style email field whose submit handler only changed browser UI state and falsely displayed a successful subscription. That non-functional control has been removed in this implementation. The current page has no newsletter email input or submission request. No email is entered into that control or sent to Avinn.</p><p>The current pricing page reads a country code from a configured edge header when AVINN_GEO_PROVIDER is set to vercel, cloudflare or cloudfront. It does not call a separate IP-lookup provider, request GPS permission or use browser language. If no supported edge header is configured, it falls back to India/INR. A visitor can manually select a pricing region; the choice is saved in a first-party avinn_region cookie for one year and is sent with later site requests. That preference may differ from the visitor’s physical location.</p><p>The inspected source contains no account registration, checkout, payment request, contact form, analytics SDK, telemetry or crash-reporting integration. The download dialog explicitly says that online checkout and software delivery are not connected and collects no payment. No application data flows can be confirmed from this Website repository. Absence in this code is not proof that the hosting platform, browser, network, desktop application or external infrastructure processes no data.</p><p>The hosting/network provider may process the visitor’s IP address and request data to provide the site and derive the edge country header. The production provider, whether it overwrites that header and its log purposes, location and retention remain unverified. A privacy notice must be updated after the deployment stack and provider contracts are audited.</p></> },
-  { id: "local-ai", title: "Local AI, files and prompts", body: <><p>The Website markets Avinn as an offline-first local AI product. The code reviewed here is only the marketing website; it does not include the desktop Application. We could not verify which operations run entirely on-device, whether prompts or files are transmitted, where models or chat history are stored, how local search indexes work, whether telemetry is enabled, or whether cloud features exist.</p><p>Local inference, if confirmed for a particular workflow, would mean that the inference computation for that workflow runs on the device. It would not alone establish that installation, model downloads, update checks, activation, crash diagnostics, support, payment or optional connected features stay on-device. The final policy must describe each workflow and transmission separately, including any opt-in controls and the providers involved. Until that technical audit is complete, do not upload sensitive material to an unverified build based on a privacy promise.</p><p>If you send support an email or attachment, the email provider and any included personal data may be processed. The displayed support@avinn.ai address is present in the footer, but mailbox ownership, provider, access and retention are unverified.</p></> },
-  { id: "purposes", title: "Purposes and legal grounds", body: <><p>The inspected code does not submit newsletter addresses or collect purchase data. For any future operation, the operator must map each data item to its specific purpose and legal ground before collection. Potential purposes such as responding to support, fulfilling a purchase, preventing fraud, protecting site security, sending requested updates, diagnostics or complying with law are not current confirmed processing activities.</p><p>For India, the Digital Personal Data Protection Act, 2023 and Rules, 2025 have staggered commencement. As of this draft date, the central obligations in sections 3–17 and most operative rules are scheduled to commence 18 months after the 13 November 2025 notification (13 May 2027), while specified provisions commenced earlier or are scheduled at 12 months. Counsel must check for later notifications before launch. A future privacy notice should provide the clear notice, purpose, consent or other permitted ground, withdrawal path, rights and grievance route required when the relevant provisions apply. Do not describe consent as the basis for every unrelated use.</p><p>Where GDPR or UK GDPR applies, the operator must identify the applicable lawful basis for each purpose and explain the related rights. Whether either regime applies depends on establishment, targeting and monitoring facts that have not been supplied. California and other US state laws likewise require a threshold and territorial applicability assessment. See the internal source register and gap report in the legal review package.</p></> },
-  { id: "cookies", title: "Cookies and similar technologies", body: <><p>The website sets a first-party cookie named avinn_region when a visitor changes the country or pricing-region selector. It stores the selected region code for up to one year, with Path=/ and SameSite=Lax. The site reads it on later requests to preserve the chosen display region. It is not an advertising or analytics cookie. A visitor can clear it through browser settings or change the selection. Production HTTPS sets the Secure attribute.</p><p>No analytics or marketing cookie code was found in the inspected application source. Hosting, security, consent-management and third-party scripts outside this repository were not inspected. The final notice must inventory actual cookies and similar storage by provider, purpose, duration and category. If any non-essential tracking is added, obtain the consent required by applicable law before it runs.</p></> },
-  { id: "providers", title: "Service providers and disclosures", body: <><p>No payment processor, newsletter provider, analytics provider, support platform, hosting vendor or distribution platform can be identified from the inspected source. Do not infer a provider from a domain name or from marketing copy. Before accepting orders or collecting sign-ups, record each actual provider, its role, data received, purpose, location, retention, security terms and relevant privacy notice. Disclose the categories and any legally required specific identities in the published policy.</p><p>Where a provider processes personal data on the operator’s instructions, the operator remains responsible for choosing and contracting with it as required by applicable law. Independent providers may also process data under their own privacy terms.</p></> },
-  { id: "retention", title: "Retention and deletion", body: <><p>No Avinn retention periods or deletion mechanism can be verified from this Website repository. The newsletter input found in the earlier audited version was removed in this implementation. The hosting-provider log period, support mailbox retention, future purchase records and all desktop-app data locations are unknown.</p><p>The operator should retain only what is necessary for each defined purpose, set an actual deletion schedule, document legal/accounting retention requirements and explain how to request deletion. A request cannot erase data that must lawfully be kept, but retained information should be restricted and deleted when the legal basis ends.</p></> },
-  { id: "security", title: "Security", body: <><p>The repository does not substantiate encryption, access controls, authentication, certifications, incident-response practices, vulnerability management or backup controls for production systems or the desktop Application. No such measure is promised here. The operator should document and implement safeguards proportionate to the data and risks, limit access, minimise collection, review dependencies and maintain an incident-response process before collecting customer data.</p></> },
-  { id: "rights", title: "Your privacy rights", body: <><p>Rights depend on the law that applies and the relevant commencement date. Under India’s DPDP framework, the Act provides rights including access to information about personal data, correction and erasure, grievance redressal, withdrawal of consent and nomination, subject to the Act’s scope, commencement, exceptions and legal retention. The Rules and Act provisions commence in stages; this draft does not represent that all DPDP rights are currently enforceable on the date shown.</p><p>Where GDPR or UK GDPR applies, rights may include access, rectification, erasure, restriction, objection, portability and complaint to a supervisory authority, subject to legal conditions and exemptions. California rights may include access, deletion, correction, opt-out of sale or sharing and limits on sensitive information where the business and processing fall within scope. No sale, sharing or targeted-advertising practice has been identified in this code audit; infrastructure and business practices still need verification.</p><p>Once a verified privacy contact is established, a request process should explain identity checks, response timing under the applicable law, appeal or regulator options and any authorised representative route. The current support email is not yet confirmed as a privacy request channel.</p></> },
-  { id: "children", title: "Children and age limits", body: <><p>The age limit and any parental-consent flow for Avinn have not been established. Do not provide personal data about a child through the Website until the operator has confirmed the service’s intended audience and implemented any required safeguards. The final notice and Terms must state the age rule and parental process only after product and legal review, including the applicable Indian DPDP child-data provisions when they commence and any stricter destination-market rules.</p></> },
-  { id: "transfers", title: "International processing and transfers", body: <><p>The operator’s servers, hosting provider, email provider, support systems and payment processor are unknown, so the location of any processing and any international transfer cannot be stated. Before launch, map data locations and onward transfers for each provider. Where GDPR, UK GDPR, Indian law or another applicable regime restricts transfers, implement the transfer mechanism and disclosures required for that regime. Availability of the website worldwide alone does not establish worldwide legal compliance.</p></> },
-  { id: "incidents", title: "Personal data incidents", body: <><p>The operator should maintain a documented incident-response process that contains, investigates and remediates suspected personal-data breaches and records the decisions made. Any required notification to an individual, regulator or other authority must be made within the timeframe and conditions imposed by the law applicable to the incident and processing at that time. This draft does not invent a universal deadline.</p></> },
-  { id: "changes", title: "Changes and version history", body: <><p>Each operative policy version should display its version, publication date, effective date, last legal review date and applicable service scope. Material changes should be communicated through an appropriate channel and consent obtained again where required. Previous versions should be retained for accountability and contractual history.</p><p>Version 0.1 was prepared on 10 December 2026 for review only. It is not effective. The website’s publication date and a legally approved effective date remain unset.</p></> },
-  { id: "contact", title: "Privacy contact and grievance process", body: <><p>The footer currently displays support@avinn.ai. The mailbox’s ownership, monitoring, provider, response process and suitability for privacy or statutory grievances are unverified. Before this policy is published, verify the data fiduciary/business legal name and address, privacy contact, grievance officer (where required), escalation route and any statutory response process. Do not send sensitive information to an unverified address.</p><p>For contract information, see the <a href="/terms-and-conditions">Terms &amp; Conditions</a>. Both pages are review drafts and not effective notices.</p></> },
+  {
+    id: "fiduciary",
+    title: "Data fiduciary and scope",
+    body: (
+      <>
+        <p>
+          This Privacy Policy explains how <b>{BUSINESS_CONFIG.enterpriseName}</b> (Proprietor:{" "}
+          <b>{BUSINESS_CONFIG.proprietorName}</b>; Udyam Registration Number:{" "}
+          <b>{BUSINESS_CONFIG.udyamNumber}</b>), operating the <b>{BUSINESS_CONFIG.brandName}</b> brand at{" "}
+          <a href={BUSINESS_CONFIG.websiteUrl}>{BUSINESS_CONFIG.websiteUrl}</a>, handles personal data when
+          you visit the Website, submit a support enquiry, or initiate a software purchase.
+        </p>
+        <p>
+          <b>Business address:</b> {BUSINESS_CONFIG.address.formatted}.<br />
+          <b>Privacy &amp; support contact:</b>{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "website-visits",
+    title: "Information collected during website visits",
+    body: (
+      <>
+        <p>
+          When you access <a href={BUSINESS_CONFIG.websiteUrl}>{BUSINESS_CONFIG.websiteUrl}</a>, our
+          hosting, CDN, and edge network infrastructure (configured for Cloudflare Workers) may automatically
+          process standard technical request metadata such as your IP address, browser user-agent, requested
+          URL, timestamp, and—when configured—an edge country header used solely to select the initial
+          display pricing region.
+        </p>
+        <p>
+          We do not run third-party advertising trackers or behavioural analytics SDKs in the inspected
+          website source code. Server/CDN access log retention is governed by the hosting provider’s
+          operational configuration.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "purchase-info",
+    title: "Information collected during purchase",
+    body: (
+      <>
+        <p>
+          When you use the <Link href="/purchase">Purchase page</Link>, we collect only the information
+          necessary to validate your order, record legal consent, comply with accounting/tax obligations, and
+          deliver your software licence:
+        </p>
+        <p>
+          (a) <b>Identity &amp; contact:</b> Full name and email address;<br />
+          (b) <b>Billing details:</b> Country, state/region, billing address, postal code, and optional
+          organisation name;<br />
+          (c) <b>Order &amp; consent metadata:</b> Selected platform (Windows or macOS), server-determined
+          currency and amount, Razorpay order ID, payment ID, payment status, consent checkboxes accepted,
+          policy version identifiers, and UTC timestamp.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "razorpay",
+    title: "Payment processing by Razorpay",
+    body: (
+      <>
+        <p>
+          Online payments, when enabled, are processed through <b>Razorpay</b>. When you proceed to payment,
+          payment instrument details (such as UPI ID, card details, net-banking credentials, or wallet tokens)
+          are collected and processed directly by Razorpay within Razorpay’s checkout environment.{" "}
+          {BUSINESS_CONFIG.enterpriseName} does not receive or store your full card numbers, CVV, or banking
+          passwords.
+        </p>
+        <p>
+          Razorpay independently processes and retains transaction records, fraud-prevention telemetry, and
+          payment metadata in accordance with Razorpay’s own privacy policy, RBI/payment-network rules, and
+          applicable law. We receive and store transaction references (order ID, payment ID, verification
+          signature status, and payment status) to verify and fulfil your order.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "cookies",
+    title: "Cookies and regional pricing preferences",
+    body: (
+      <>
+        <p>
+          When you manually select a country or currency in the regional pricing selector, the Website sets a
+          first-party functional cookie named <code>avinn_region</code> (Path=<code>/</code>,{" "}
+          <code>SameSite=Lax</code>, <code>Secure</code> over HTTPS, max age 1 year) to remember your
+          display preference across page loads.
+        </p>
+        <p>
+          You can clear or block cookies through your browser settings at any time. No third-party
+          advertising cookies are set by the Website application code.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "local-vs-network",
+    title: "Local AI inference vs. network-connected workflows",
+    body: (
+      <>
+        <p>
+          Avinn is designed as an offline-first local-LLM product. However, it is important to distinguish
+          clearly between workflows that are intended to run on-device and workflows that involve network
+          communication:
+        </p>
+        <p>
+          <b>Intended local workflows:</b> Local AI inference, local prompt processing, local AI image
+          interpretation (when a supported vision model is installed), and local user-file indexing/search
+          inside the desktop application are designed to execute on your own computer without sending prompts
+          or image attachments to cloud-based AI services.<br />
+          <b>Image attachment handling:</b> Image interpretation requires an installed vision model on your
+          device. Local retention, temporary caching, or deletion of attached images inside the desktop
+          application depends on the desktop release&apos;s local storage implementation.<br />
+          <b>Network-connected workflows:</b> Website visits, purchasing and payment processing via Razorpay,
+          downloading software installers or model packages, checking for or downloading software updates,
+          licence activation (if implemented in a release), optional diagnostics (if ever enabled), and
+          customer support emails involve network transmissions.
+        </p>
+        <p>
+          Because the desktop application binary and its updater/activation endpoints are outside this Website
+          repository, this policy does not claim that zero bytes are transmitted across all desktop features
+          until the shipped desktop build has undergone independent network-trace verification.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "diagnostics",
+    title: "Optional diagnostics and telemetry",
+    body: (
+      <>
+        <p>
+          The Website contains no third-party telemetry or crash-reporting SDK. If optional crash diagnostics
+          or update checks are included in any desktop release of Avinn, they will be documented in the
+          release-specific notice and, where required by law, made opt-in with clear disclosure of what is
+          transmitted.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "support-comms",
+    title: "Customer support communications",
+    body: (
+      <>
+        <p>
+          If you contact us through the <Link href="/contact">Contact page</Link> or email{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>, we process
+          your name, email address, inquiry category, subject, message, and any attachments you choose to
+          send in order to respond to your request, troubleshoot issues, or handle refund/grievance claims.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "storage-and-retention",
+    title: "Data storage and retention",
+    body: (
+      <>
+        <p>
+          Purchase records, consent timestamps, policy versions, and payment references are retained only for
+          as long as necessary to fulfil the software licence, handle refunds or disputes, and comply with
+          applicable Indian accounting, tax, and e-commerce record-keeping obligations. Support communications
+          are retained as needed to resolve enquiries and maintain a record of customer-care interactions.
+        </p>
+        <p>
+          Specific retention durations for production order databases and support mailboxes must be finalised
+          and documented prior to commercial launch.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "security",
+    title: "Data security",
+    body: (
+      <>
+        <p>
+          We implement server-side validation, HTTPS transport, environment-isolated gateway secrets, and
+          HMAC-SHA256 cryptographic signature verification for payment callbacks and webhooks. No method of
+          electronic transmission or storage is 100% secure, and we maintain an incident-response process to
+          investigate and address any suspected personal-data breach as required by law.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sharing",
+    title: "Data sharing and third-party providers",
+    body: (
+      <>
+        <p>We do not sell your personal data. Personal data may be shared only with:</p>
+        <p>
+          (a) <b>Payment processors:</b> Razorpay, to process and verify payments;<br />
+          (b) <b>Infrastructure &amp; hosting providers:</b> Cloudflare / hosting providers, to serve the
+          Website and protect against abuse;<br />
+          (c) <b>Email / support providers:</b> Used to receive and respond to{" "}
+          {BUSINESS_CONFIG.supportEmail} communications;<br />
+          (d) <b>Legal authorities:</b> Where required by applicable law, court order, or statutory
+          obligation.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "rights",
+    title: "User rights and privacy requests",
+    body: (
+      <>
+        <p>
+          Subject to applicable law (including India’s Digital Personal Data Protection Act, 2023 as its
+          provisions commence, and applicable destination-market laws where triggered), you may request access
+          to information about your personal data, correction of inaccurate data, erasure of data no longer
+          required for legal or contractual purposes, or grievance redressal.
+        </p>
+        <p>
+          To submit a privacy request, email{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a> with the
+          subject “Privacy Request” or use our <Link href="/contact">Contact page</Link> (selecting
+          “Privacy-related request”). We may verify your identity before acting on a request.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "transfers",
+    title: "International data transfers",
+    body: (
+      <>
+        <p>
+          Our business operates from Nagpur, Maharashtra, India. Hosting, CDN, or email service providers may
+          process technical or communication metadata on servers located outside your region. Where
+          applicable law imposes cross-border transfer requirements, we will implement appropriate
+          contractual or statutory safeguards before enabling international sales.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "children",
+    title: "Children’s privacy",
+    body: (
+      <>
+        <p>
+          The Website and Software are not directed at children under 18 years of age (or the applicable age
+          of digital consent in your jurisdiction). We do not knowingly collect personal data from children
+          without verifiable parental or guardian consent.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "updates",
+    title: "Changes to this Privacy Policy",
+    body: (
+      <>
+        <p>
+          We may update this Privacy Policy to reflect changes in our practices, technology, or legal
+          requirements. Each update will carry a new version number and updated date. Material changes will be
+          communicated appropriately before taking effect.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Privacy contact information",
+    body: (
+      <>
+        <p>
+          <b>Proprietor / Data Fiduciary:</b> {BUSINESS_CONFIG.proprietorName} (
+          {BUSINESS_CONFIG.enterpriseName} / {BUSINESS_CONFIG.brandName})<br />
+          <b>Address:</b> {BUSINESS_CONFIG.address.formatted}
+          <br />
+          <b>Email:</b>{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>
+          <br />
+          <b>Grievance channel:</b> <Link href="/grievance-redressal">Grievance Redressal</Link>
+        </p>
+      </>
+    ),
+  },
 ];
 
 export default function PrivacyPolicyPage() {
-  return <LegalPageChrome><LegalDocument kind="privacy" title="Privacy Policy" intro="What the inspected website code shows, what remains unknown, and the safeguards required before Avinn describes its data practices." sections={sections} /></LegalPageChrome>;
+  return (
+    <LegalPageChrome>
+      <LegalDocument
+        kind="privacy"
+        title="Privacy Policy"
+        intro="How W4Y (Proprietor: Advait Avinash Khangar) handles personal data across the Avinn website, purchases, Razorpay payment processing, and support communications."
+        sections={sections}
+      />
+    </LegalPageChrome>
+  );
 }

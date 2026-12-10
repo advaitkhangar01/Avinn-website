@@ -9,7 +9,6 @@ import {
   Mic,
   Search,
   Code2,
-  FileText,
   Image as ImageIcon,
   Menu,
   X,
@@ -30,44 +29,37 @@ const ECOSYSTEM_ITEMS = [
     icon: MessageSquare,
   },
   {
+    title: "AI Image Interpretation",
+    sub: "Local image understanding",
+    href: "/#capabilities",
+    icon: ImageIcon,
+  },
+  {
     title: "Voice Interaction",
-    sub: "Hands-free offline speech",
+    sub: "Local speech mode",
     href: "/#how",
     icon: Mic,
   },
   {
     title: "Intelligent PC Search",
-    sub: "Semantic local file search",
+    sub: "Local file search",
     href: "/#how",
     icon: Search,
   },
   {
     title: "Coding Assistance",
-    sub: "Offline code generation & debug",
+    sub: "Offline code & debug",
     href: "/#steps",
     icon: Code2,
-  },
-  {
-    title: "Document Generation",
-    sub: "Draft reports & notes locally",
-    href: "/#steps",
-    icon: FileText,
-  },
-  {
-    title: "AI Image Generation",
-    sub: "On-device visual creation",
-    href: "/#platforms",
-    icon: ImageIcon,
   },
 ];
 
 const CAPABILITY_ITEMS = [
   { title: "Offline AI", href: "/#what-is-offline" },
+  { title: "Image Interpretation", href: "/#capabilities" },
   { title: "Voice Mode", href: "/#how" },
   { title: "PC Search", href: "/#how" },
   { title: "Coding Assistant", href: "/#steps" },
-  { title: "Document Gen", href: "/#steps" },
-  { title: "Image Generator", href: "/#platforms" },
   { title: "Compare Apps", href: "/#compare" },
   { title: "FAQ", href: "/#faq" },
 ];
@@ -201,6 +193,12 @@ export default function Navbar({ onOpenDownload }: NavbarProps) {
           <Link href="/#faq" className="nav-link">
             FAQ
           </Link>
+          <Link href="/contact" className="nav-link">
+            Contact
+          </Link>
+          <Link href="/purchase" className="nav-link">
+            Buy Avinn
+          </Link>
         </div>
 
         <div className="nav-right">
@@ -237,10 +235,10 @@ export default function Navbar({ onOpenDownload }: NavbarProps) {
               <Laptop size={20} />
             </Link>
             <Link
-              href="/#platforms"
+              href="/#capabilities"
               className="nav-social-btn"
-              aria-label="AI Image Generation"
-              title="AI Image Generation"
+              aria-label="AI Image Interpretation"
+              title="AI Image Interpretation"
             >
               <ImageIcon size={20} />
             </Link>
@@ -408,6 +406,20 @@ export default function Navbar({ onOpenDownload }: NavbarProps) {
               className="py-3 text-xl font-semibold text-[var(--text)]"
             >
               FAQ
+            </Link>
+            <Link
+              href="/contact"
+              onClick={closeMobileMenu}
+              className="py-3 text-xl font-semibold text-[var(--text)]"
+            >
+              Contact
+            </Link>
+            <Link
+              href="/purchase"
+              onClick={closeMobileMenu}
+              className="py-3 text-xl font-semibold text-[var(--accent)]"
+            >
+              Buy Avinn
             </Link>
           </div>
 

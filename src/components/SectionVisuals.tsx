@@ -12,7 +12,6 @@ import {
   Mic,
   Search,
   Code2,
-  FileText,
   Image as ImageIcon,
 } from "lucide-react";
 
@@ -71,11 +70,11 @@ export function HowVisual({
           <div className="grid grid-cols-3 gap-2">
             {[
               { label: "Chat", icon: MessageSquare, active: true },
+              { label: "Vision", icon: ImageIcon, active: false },
               { label: "Voice", icon: Mic, active: false },
               { label: "Search", icon: Search, active: false },
               { label: "Code", icon: Code2, active: false },
-              { label: "Docs", icon: FileText, active: false },
-              { label: "Image", icon: ImageIcon, active: false },
+              { label: "Local", icon: ShieldCheck, active: false },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -164,7 +163,7 @@ export function StepVisual({
     return (
       <div className="step-vis p-4">
         <div className="flex items-center justify-center -space-x-3">
-          {[Mic, Search, Code2, FileText, ImageIcon].map((Icon, idx) => (
+          {[MessageSquare, ImageIcon, Mic, Search, Code2].map((Icon, idx) => (
             <div
               key={idx}
               className={`rounded-full border flex items-center justify-center shadow-lg ${
@@ -197,7 +196,7 @@ export function StepVisual({
           How can I help you offline today?
         </div>
         <div className="rounded-lg bg-[#131A26] border border-[rgba(232,242,255,0.1)] px-2.5 py-1.5 text-[10px] text-[rgba(232,242,255,0.45)] flex items-center justify-between">
-          <span>Search PC, write code, draft doc...</span>
+          <span>Attach an image or ask Avinn...</span>
           <Mic size={11} className="text-[#6EC8FF]" />
         </div>
       </div>

@@ -1,41 +1,384 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
 import LegalPageChrome from "@/components/LegalPageChrome";
+import { BUSINESS_CONFIG } from "@/data/businessConfig";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Avinn",
-  description: "Review draft of Avinn's proposed website and software terms, prepared 10 December 2026.",
+  description:
+    "Terms and Conditions governing the Avinn website (avinn.site) and Avinn Offline AI Suite, operated by W4Y (Proprietor: Advait Avinash Khangar).",
   alternates: { canonical: "/terms-and-conditions" },
   openGraph: {
     type: "website",
     siteName: "Avinn",
     title: "Terms & Conditions | Avinn",
-    description: "Review draft of Avinn's proposed website and software terms.",
+    description:
+      "Terms and Conditions for Avinn Offline AI Suite by W4Y (Proprietor: Advait Avinash Khangar).",
     url: "https://avinn.site/terms-and-conditions",
   },
   twitter: { card: "summary", title: "Terms & Conditions | Avinn" },
+  robots: { index: true, follow: true },
 };
 
 const sections: LegalSection[] = [
-  { id: "agreement", title: "Introduction, scope and acceptance", body: <><p>These proposed Terms &amp; Conditions (“Terms”) are intended to govern access to the Avinn website at avinn.site (“Website”) and, if offered to you, the Avinn desktop application and related software (“Application”). “Avinn”, “we” and “us” refer to the business operating the Avinn brand from Nagpur, Maharashtra, India. The proprietor’s or entity’s full legal name, registered business name, service address and required business identifiers have not been verified. They must be inserted and displayed before these Terms are made effective or a sale is accepted.</p><p>The Website currently describes an offline-first local AI product. The Website repository does not establish that a commercial order, account or Application is currently available. A purchase contract would form only after the seller, price, taxes, delivery method, licence scope, withdrawal/refund terms and any other required disclosures are presented at checkout and the seller confirms the order. Visiting a marketing page alone does not accept a software licence. If these Terms are presented for acceptance, the acceptance flow and retained version must be legally reviewed and recorded.</p><p>You must be legally able to enter a binding contract where you live. If you act for an organisation, you confirm you are authorised to bind it. Age restrictions and parental-consent requirements depend on the applicable law and product design; Avinn must set and disclose an age rule before launch. Do not use the Application if you are not legally eligible.</p></> },
-  { id: "definitions", title: "Definitions", body: <><p><b>Application</b> means the Avinn desktop program, if and when supplied by the operator. <b>Software</b> means the Application’s Avinn-authored executable code and documentation, excluding Third-Party Materials. <b>User</b> means a person who accesses the Website or uses the Application; <b>Customer</b> means the purchaser or authorised licensee. <b>Licence</b> means the limited software permission in section 5. <b>Local AI model</b> means a model file or related component capable of inference on a user’s device. <b>AI-generated output</b> means content generated or transformed by an AI model in response to input. <b>Third-Party Service</b> means an independently operated service, distributor, payment provider, library or model supplier. <b>Personal data</b> has the meaning given by applicable privacy law. <b>Website</b> means avinn.site and its pages controlled by the operator. <b>Subscription</b> means a recurring paid plan only if expressly offered; the current Website copy describes a one-time price, but the commercial offer has not been independently verified.</p></> },
-  { id: "product", title: "Product description and availability", body: <><p>Avinn is marketed as an offline-first local AI workspace. The Website advertises conversational AI, voice interaction, PC search, coding help, document generation and image generation. These are marketing statements, not confirmation that any feature, operating system, model or commercial build is released. The order page and version-specific release notes must identify the features actually included in the build you buy. Planned or beta functions may be incomplete or unavailable.</p><p>“Offline” describes certain intended inference workflows after the necessary software and model files have been installed. Initial installation, downloading models, updates, licence activation if implemented, purchase, support and optional connected features may require an internet connection. No claim is made here about a particular model, storage path, device specification, supported OS, network behaviour or connected feature until confirmed against the shipped Application. Hardware, memory, GPU, model size, quantisation and operating-system differences affect compatibility, speed, output and reliability.</p><p>The product brief confirms ₹5,000 INR as the one-time India base price. That is not an international price quote. Prices for other regions are not yet configured. Before any order is accepted, the final checkout must show the seller, selected currency, total payable price, applicable GST and other taxes, any fees, payment method, delivery timing and cancellation/refund information. Online payment and fulfilment are not currently connected.</p></> },
-  { id: "orders", title: "Orders, payment, delivery and refunds", body: <><p>No online checkout or payment integration was found in the inspected repository. Accordingly, these Terms do not identify a processor, promise order fulfilment or set a final price. If Avinn enables direct online sales, the seller must provide a compliant pre-purchase summary and durable order confirmation, explain the payment provider and any data it receives, state when the licence/download is supplied, and provide a working customer-care and grievance channel.</p><p>Failed or duplicate payments should be investigated using the payment provider’s transaction reference. Any refund, cancellation, withdrawal or remedy will be governed by the specific terms shown before the transaction and mandatory consumer law. A blanket “no refunds” rule is not adopted here. Nothing in these Terms removes a right to a refund, replacement, repair, compensation, cancellation or other remedy that cannot legally be excluded. A chargeback does not waive either party’s lawful rights; customers should also contact the named seller through the verified grievance channel.</p><p>If digital content is to be delivered immediately and a statutory withdrawal/cooling-off right may be affected, the checkout must obtain any legally required express consent/acknowledgement and explain the consequence before the customer pays. Counsel must determine the applicable Indian and destination-market rules for the actual transaction.</p></> },
-  { id: "licence", title: "Software licence and permitted use", body: <><p>Subject to payment of the applicable fee and compliance with these Terms, the operator proposes to grant the Customer a limited, non-exclusive, non-transferable licence to install and use the Avinn-authored Software for the personal or internal business purposes allowed in the version-specific offer. The number of permitted users and devices, organisation-wide use, transfer after a device change and any activation limits must be stated in that offer before purchase; no unstated technical limit is created by this draft.</p><p>You may not sell, rent, sublicense, publish, redistribute or provide the Software as a hosted service; remove proprietary notices; use it to build or train a competing service from protected Avinn materials; bypass licence controls; or modify or reverse engineer it, except to the extent a restriction is prohibited by mandatory law or a mandatory software licence. Nothing restricts rights that applicable law makes non-waivable.</p><p>This licence covers only Avinn-authored materials. It does not transfer ownership of any model, library, operating-system component or other Third-Party Material. Separate licence notices and model terms may impose additional conditions, restrictions on commercial use, attribution duties or acceptable-use obligations. Review the applicable notices before downloading or using each component.</p></> },
-  { id: "ip", title: "Intellectual property and user content", body: <><p>As between you and the operator, the Avinn name and logo, Website design, original graphics, documentation and Avinn-authored Software are owned by or licensed to the operator and protected by applicable intellectual-property laws. These Terms grant only the permissions expressly stated above. Do not use Avinn marks in a way that suggests sponsorship, affiliation or endorsement without written permission.</p><p>You retain rights you already hold in prompts, files and other material you supply. You are responsible for having the rights and permissions needed to process those materials. If the Application processes material locally, that does not itself give the operator a licence to receive or use it. The Website code reviewed does not establish where the desktop Application saves inputs or whether any telemetry or cloud feature exists; see the <a href="/privacy-policy">Privacy Policy</a>.</p><p>Output ownership and protectability depend on the model’s licence, source material, human contribution and applicable law. Avinn does not promise that an output is unique, copyrightable, non-infringing, or exclusively yours. You are responsible for checking rights and restrictions before publication or commercial use. Third-party rights are not transferred by these Terms.</p></> },
-  { id: "ai", title: "AI outputs and important decisions", body: <><p>AI systems can produce inaccurate, incomplete, outdated, biased, offensive or fabricated output. Output may resemble material generated for another person and may not be eligible for exclusive intellectual-property protection. Verify important claims against reliable sources and exercise human judgement before relying on or sharing output.</p><p>The Application is a general-purpose productivity tool. Its output is not legal, medical, financial, safety, employment or other professional advice and is not a substitute for a qualified professional. Do not use output as the sole basis for a high-impact decision, diagnosis, treatment, emergency response or action affecting another person’s rights. You remain responsible for prompts, review, use and distribution of output, subject to rights and remedies that law preserves.</p></> },
-  { id: "technical", title: "Technical limits, models and third-party components", body: <><p>Local execution depends on your device, available RAM and storage, CPU/GPU, drivers, model architecture, model size and quantisation. Performance and quality vary; an installation may be incompatible or unstable, consume substantial resources, produce errors, or stop working after an operating-system or dependency change. Back up important files. The Website has not verified minimum specifications, model catalogue, storage location or diagnostic behaviour.</p><p>Third-party models and components are supplied under their own terms and by their respective licensors. Avinn may publish a third-party notices page or bundle notices with a release; each shipped version must link to the notices that apply to it. A model provider may restrict particular use cases even where inference is local. The operator is not responsible for independent Third-Party Services, subject to mandatory legal obligations.</p></> },
-  { id: "acceptable-use", title: "Acceptable use", body: <><p>Use the Website and any Application lawfully. Do not use them to violate another person’s rights; commit fraud or a crime; create, distribute or deploy malware; gain unauthorised access; interfere with systems or security; evade applicable sanctions; or generate, process or distribute material prohibited by law. Do not use output to harass, exploit or deceive others or to make an unlawful high-impact decision.</p><p>Do not defeat technical protections, disrupt other users, or use the Website in a way that imposes unreasonable load. Nothing in this section prohibits security research, interoperability or other activity protected by non-waivable law, when performed within that law.</p></> },
-  { id: "updates", title: "Updates, support and discontinuation", body: <><p>Any update entitlement, maintenance period, support scope and supported-version policy must be stated in the applicable offer. A one-time fee does not by itself promise lifetime updates, support, new features, model access or compatibility with future hardware and operating systems. The operator may improve, change or discontinue features for legitimate operational, security or legal reasons, while preserving mandatory consumer rights and remedies for material non-conformity.</p><p>Before changing a paid feature materially, the operator should provide reasonable notice and any remedy required by law or the applicable offer. Security updates may need prompt installation. No support response time is promised by this draft.</p></> },
-  { id: "warranties", title: "Warranties and statutory rights", body: <><p>The final offer must describe any express commercial warranty and its duration. Except for express statements in that offer, the operator does not promise uninterrupted, error-free or identical operation on every device. To the extent lawful, implied warranties are limited to the minimum period and scope permitted by law.</p><p>This section does not exclude or reduce statutory consumer protections, product liability, remedies for misleading representations, or any warranty or liability that cannot be excluded under the law governing your purchase. If a term conflicts with a mandatory right, that right applies to the extent of the conflict.</p></> },
-  { id: "liability", title: "Liability", body: <><p>Nothing in these Terms excludes liability for fraud, wilful misconduct, death or personal injury caused by negligence, product liability, infringement of a right that cannot lawfully be limited, breach of a mandatory consumer obligation, or any other liability that law does not allow the operator to exclude or cap.</p><p>Subject to that rule and applicable consumer law, neither party is liable for indirect or consequential loss that was not reasonably foreseeable. The operator is not responsible for data loss caused by a user’s failure to maintain backups, reliance on unverified AI output, incompatibility outside stated requirements, or an independent third-party component, except to the extent caused by a non-excludable breach or the operator’s own conduct. Any monetary cap requires lawyer review and must be proportionate, disclosed before purchase and lawful in the customer’s jurisdiction; this draft intentionally sets no cap.</p></> },
-  { id: "indemnity", title: "User responsibility and indemnity", body: <><p>You are responsible for unlawful use of the Website or Software and for material you submit or distribute. Where permitted by law, you will reimburse the operator for a third-party claim to the extent directly caused by your unlawful conduct, infringement of that third party’s rights, or material breach of these Terms. The operator will give prompt notice, allow reasonable participation in the defence and not settle a claim in a way that imposes a non-monetary obligation on you without your consent. This clause does not apply where prohibited by consumer or other mandatory law and does not require indemnity for the operator’s own negligence or misconduct.</p></> },
-  { id: "suspension", title: "Suspension and termination", body: <><p>You may stop using the Website or uninstall the Application at any time. The operator may suspend access only where reasonably necessary to address a material breach, illegal use, security threat, legal order or risk to other users. Where lawful and practicable, the operator will give notice and an opportunity to remedy the issue. A purchase licence may be terminated for a material, uncured breach where proportionate and lawful.</p><p>On termination, stop using and remove copies of Avinn Software as required by the licence, except archival copies permitted by law. Termination does not cancel consumer remedies or rights already accrued. A data deletion request is handled under the Privacy Policy and applicable retention duties.</p></> },
-  { id: "law", title: "Governing law and disputes", body: <><p>Indian law is proposed as the governing law, without displacing any mandatory consumer-protection rules that apply where you live. The parties should first try to resolve a dispute through the verified customer-care or grievance channel. Mediation may be used by agreement.</p><p>No arbitration agreement is imposed by this draft. Any arbitration clause would require separate review for clear consent, scope, seat, venue, language, appointment procedure, costs and enforceability under the Arbitration and Conciliation Act, 1996 and consumer law. Courts at Nagpur, Maharashtra are proposed as the contractual forum only to the extent they have jurisdiction and mandatory law permits. Nothing restricts access to a consumer commission, regulator or other forum that law makes available.</p></> },
-  { id: "changes", title: "Changes to these Terms", body: <><p>Each version should show its version number, publication date and effective date, with prior versions retained for customers who accepted them. For a material change, the operator should give reasonable advance notice through a reliable channel and obtain fresh consent where law requires it. Continued use is not treated as acceptance where affirmative consent is required or where the change materially reduces an existing paid right.</p><p>The current document is version 0.1, prepared 10 December 2026 for review only. It has no effective date and does not replace any contract that may already exist.</p></> },
-  { id: "contact", title: "Contact and complaints", body: <><p>The current site footer displays support@avinn.ai. The mailbox’s ownership, monitoring, response process and ability to receive legal notices have not been independently verified. Before publication, the operator must verify a customer-care address and name, physical address, legal business name, and grievance officer details and response process where required. Do not rely on this draft as a substitute for a statutory notice or formal service of process.</p><p>For information about data handling, see the <a href="/privacy-policy">Privacy Policy</a>. Both documents are review drafts, not effective terms.</p></> },
+  {
+    id: "seller-identity",
+    title: "Seller, proprietor and enterprise identity",
+    body: (
+      <>
+        <p>
+          These Terms &amp; Conditions (“Terms”) govern your access to the website at{" "}
+          <a href={BUSINESS_CONFIG.websiteUrl}>{BUSINESS_CONFIG.websiteUrl}</a> (“Website”) and, when
+          commercially offered, your purchase and use of the <b>{BUSINESS_CONFIG.brandName}</b> desktop
+          software (“Software” or “Application”).
+        </p>
+        <p>
+          <b>{BUSINESS_CONFIG.brandName}</b> is the product and public-facing brand operated by{" "}
+          <b>{BUSINESS_CONFIG.enterpriseName}</b>, an {BUSINESS_CONFIG.businessStructure.toLowerCase()} owned
+          and operated by <b>{BUSINESS_CONFIG.proprietorName}</b> (Proprietor). {BUSINESS_CONFIG.enterpriseName}{" "}
+          is registered under Udyam Registration Number <b>{BUSINESS_CONFIG.udyamNumber}</b> (
+          {BUSINESS_CONFIG.businessClassification}; major activity: {BUSINESS_CONFIG.majorActivity}).{" "}
+          {BUSINESS_CONFIG.brandName} and {BUSINESS_CONFIG.enterpriseName} are not a private limited company,
+          limited liability partnership, or separately incorporated corporate entity.
+        </p>
+        <p>
+          <b>Principal business address:</b> {BUSINESS_CONFIG.address.formatted}.<br />
+          <b>Customer support email:</b>{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>.<br />
+          <b>Tax registration status:</b> {BUSINESS_CONFIG.gst.statusLabel}.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "product-description",
+    title: "Product description and intended functionality",
+    body: (
+      <>
+        <p>
+          {BUSINESS_CONFIG.brandName} is designed as an offline-first local AI workspace intended to provide
+          conversational AI and local AI image interpretation (where supported by an installed vision model) on
+          compatible user hardware. Avinn does not offer AI image generation.
+        </p>
+        <p>
+          “Offline-first” describes local AI inference and local file processing after the Software and any
+          required local model files are installed on your device. Initial software download, model downloads,
+          software updates, purchase/checkout, optional diagnostics (if enabled), licence activation (if
+          implemented), and customer support communications require an internet connection. Feature
+          availability may vary by release version, operating system, and device hardware.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "system-requirements",
+    title: "System requirements and supported platforms",
+    body: (
+      <>
+        <p>
+          The purchase page currently lists <b>Windows</b> and <b>macOS</b> as target desktop platforms.
+          Specific minimum hardware requirements (CPU, RAM, GPU/VRAM, available disk storage, and OS version
+          levels) depend on the final release build and selected local AI models and will be published with
+          each release before commercial checkout is enabled.
+        </p>
+        <p>
+          Local AI performance, memory usage, and generation quality depend directly on your hardware
+          configuration and the size/quantisation of the models you run. You are responsible for verifying
+          hardware compatibility before completing a purchase.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "purchase-and-payment",
+    title: "Purchase process and payment",
+    body: (
+      <>
+        <p>
+          Commercial purchases are initiated exclusively through the dedicated{" "}
+          <Link href="/purchase">Purchase page</Link>. Before proceeding to payment, you must provide accurate
+          billing and contact details and affirmatively accept these Terms, the{" "}
+          <Link href="/privacy-policy">Privacy Policy</Link>, the{" "}
+          <Link href="/refund-policy">Refund and Cancellation Policy</Link>, and the{" "}
+          <Link href="/delivery-policy">Digital Delivery Policy</Link>.
+        </p>
+        <p>
+          Online payments, when enabled, are intended to be processed through Razorpay. Order totals and
+          currencies are determined and validated server-side. No order is confirmed or fulfilled until
+          payment is verified server-side. Currently, live Razorpay merchant credentials and automated binary
+          fulfilment are pending configuration, so live transactions are disabled when gateway credentials are
+          absent.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "pricing-and-taxes",
+    title: "Pricing and applicable taxes",
+    body: (
+      <>
+        <p>
+          The configured base price for India is <b>₹5,000 INR</b> as a one-time purchase. International
+          regional prices remain unconfigured (pending business approval and Razorpay international payment
+          activation) and are not enabled for checkout.
+        </p>
+        <p>
+          <b>GST and tax notice:</b> {BUSINESS_CONFIG.gst.taxTreatmentNote} If tax registration status or
+          applicable indirect tax rules change in the future, applicable taxes will be clearly itemized before
+          payment confirmation.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "lifetime-use-licence",
+    title: "One-time purchase and lifetime-use licence",
+    body: (
+      <>
+        <p>
+          Upon verified payment, {BUSINESS_CONFIG.enterpriseName} grants you a limited, non-exclusive,
+          non-transferable, revocable (only for material breach as stated below) licence to install and use the
+          purchased version of the {BUSINESS_CONFIG.brandName} Software for personal or internal business
+          purposes, with <b>lifetime-use rights</b> for that purchased version.
+        </p>
+        <p>
+          <b>Important licence distinction:</b> A one-time purchase with lifetime-use rights does{" "}
+          <b>not</b> automatically include or promise:
+        </p>
+        <p>
+          (a) lifetime software updates or patches;<br />
+          (b) lifetime technical support;<br />
+          (c) unlimited future feature releases or major version upgrades; or<br />
+          (d) unlimited device installations.
+        </p>
+        <p>
+          <b>Unresolved licence details awaiting business approval:</b> The exact permitted device count per
+          licence, hardware-change/deactivation transfer rules, and the duration of included minor updates
+          must be confirmed by the proprietor and stated on the purchase offer before live commercial launch.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "licence-restrictions",
+    title: "Licence restrictions and prohibited activities",
+    body: (
+      <>
+        <p>
+          Except to the extent expressly permitted by mandatory applicable law or an applicable open-source
+          licence, you may not:
+        </p>
+        <p>
+          (a) sell, rent, lease, sublicense, redistribute, or host the Software as a commercial cloud or
+          multi-tenant service;<br />
+          (b) remove or alter copyright, trademark, or proprietary notices;<br />
+          (c) bypass, disable, or circumvent any licence verification or technical protection mechanism; or<br />
+          (d) reverse engineer, decompile, or disassemble proprietary Avinn components, except where
+          non-waivable law permits interoperability or security research.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "installation-and-activation",
+    title: "Software installation and activation",
+    body: (
+      <>
+        <p>
+          The delivery and installation workflow—including whether the purchased build uses a licence key,
+          online activation check, or signed installer package—is described in the{" "}
+          <Link href="/delivery-policy">Digital Delivery Policy</Link>. Where activation is implemented, an
+          internet connection may be required for initial verification.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "updates-and-upgrades",
+    title: "Updates and upgrades",
+    body: (
+      <>
+        <p>
+          Any maintenance updates, security patches, or feature upgrades are provided at the discretion of{" "}
+          {BUSINESS_CONFIG.enterpriseName} unless a specific update period is expressly stated in the
+          purchase offer. Major new versions or separately packaged modules may be offered separately.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "intellectual-property",
+    title: "Intellectual property rights",
+    body: (
+      <>
+        <p>
+          As between you and {BUSINESS_CONFIG.enterpriseName}, all rights, title, and interest in the{" "}
+          {BUSINESS_CONFIG.brandName} name, logo, Website design, documentation, and Avinn-authored Software
+          remain with {BUSINESS_CONFIG.proprietorName} / {BUSINESS_CONFIG.enterpriseName}. Third-party
+          models, runtimes, fonts, and open-source libraries bundled with or used alongside the Software remain
+          the property of their respective licensors and are governed by their own licence terms.
+        </p>
+        <p>
+          You retain all rights you hold in your own prompts, files, source code, and inputs. Output ownership
+          and legal protectability depend on applicable law and the terms of any underlying third-party AI
+          model.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "user-responsibilities",
+    title: "User responsibilities",
+    body: (
+      <>
+        <p>
+          You are responsible for maintaining backups of your important files, ensuring you have the legal
+          right to process any documents or code you feed into local models, and reviewing AI-generated
+          outputs before relying on them. AI outputs may be inaccurate, incomplete, or unsuitable for
+          high-stakes legal, medical, financial, or safety-critical decisions.
+        </p>
+        <p>
+          You agree not to use the Website or Software for unlawful purposes, malware creation, infringement of
+          third-party rights, or abuse of payment or support systems.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "limitations-and-compatibility",
+    title: "Product limitations and compatibility",
+    body: (
+      <>
+        <p>
+          Operating-system updates, driver changes, insufficient memory, or third-party model limitations may
+          affect Software behaviour. {BUSINESS_CONFIG.enterpriseName} does not guarantee that every model or
+          feature will operate identically across all hardware configurations.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "refund-and-cancellation",
+    title: "Refund and cancellation policy",
+    body: (
+      <>
+        <p>
+          Refunds, cancellations, duplicate payments, and statutory consumer remedies are governed by the{" "}
+          <Link href="/refund-policy">Refund and Cancellation Policy</Link>. Nothing in these Terms waives
+          non-waivable consumer rights under Indian law.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "technical-support",
+    title: "Technical support",
+    body: (
+      <>
+        <p>
+          Support enquiries may be submitted via our <Link href="/contact">Contact page</Link> or by emailing{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>. Specific
+          support response times and supported-version windows are pending business approval and are not
+          guaranteed as lifetime commitments.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "warranties",
+    title: "Warranty disclaimers, subject to applicable law",
+    body: (
+      <>
+        <p>
+          To the fullest extent permitted by applicable law, and subject to any express written commitment on
+          the final purchase offer, the Website and Software are provided “as is” and “as available” without
+          implied warranties of merchantability, fitness for a particular purpose, or uninterrupted operation.
+        </p>
+        <p>
+          Nothing in these Terms excludes, restricts, or modifies any consumer guarantee, warranty, or remedy
+          that cannot lawfully be excluded under the Consumer Protection Act, 2019 or other mandatory law.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "limitation-of-liability",
+    title: "Limitation of liability, subject to applicable law",
+    body: (
+      <>
+        <p>
+          Nothing in these Terms excludes or limits liability for fraud, wilful misconduct, death or personal
+          injury caused by negligence, or any liability that cannot lawfully be excluded or limited.
+        </p>
+        <p>
+          Subject to mandatory law, {BUSINESS_CONFIG.enterpriseName} and {BUSINESS_CONFIG.proprietorName}{" "}
+          shall not be liable for indirect, incidental, or consequential losses, loss of data resulting from
+          failure to maintain backups, or reliance on unverified AI outputs. Any aggregate monetary liability
+          cap is subject to legal counsel review prior to commercial publication.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "privacy",
+    title: "Privacy and data handling",
+    body: (
+      <>
+        <p>
+          Our collection, use, and protection of personal data in connection with the Website, purchases, and
+          support are described in our <Link href="/privacy-policy">Privacy Policy</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "governing-law",
+    title: "Dispute resolution, governing law and consumer rights",
+    body: (
+      <>
+        <p>
+          These Terms are governed by the laws of India, without displacing any mandatory consumer-protection
+          rights applicable to you. Before initiating formal proceedings, we encourage you to contact us
+          through our <Link href="/grievance-redressal">Grievance Redressal</Link> channel so we can attempt
+          to resolve the matter promptly.
+        </p>
+        <p>
+          Subject to mandatory consumer-forum jurisdiction, courts at Nagpur, Maharashtra, India shall have
+          jurisdiction over disputes arising out of these Terms. Nothing in these Terms restricts your right
+          to approach a competent Consumer Disputes Redressal Commission or statutory authority.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "grievance-contact",
+    title: "Contact and grievance redressal information",
+    body: (
+      <>
+        <p>
+          For general enquiries, purchase support, or formal grievances, please contact{" "}
+          <b>{BUSINESS_CONFIG.proprietorName}</b> ({BUSINESS_CONFIG.enterpriseName} /{" "}
+          {BUSINESS_CONFIG.brandName}) at{" "}
+          <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a> or{" "}
+          {BUSINESS_CONFIG.address.formatted}. See our{" "}
+          <Link href="/grievance-redressal">Grievance Redressal</Link> and{" "}
+          <Link href="/contact">Contact</Link> pages for full submission details.
+        </p>
+      </>
+    ),
+  },
 ];
 
 export default function TermsPage() {
-  return <LegalPageChrome><LegalDocument kind="terms" title="Terms & Conditions" intro="Proposed terms for the Avinn website and any software release that is expressly offered under them." sections={sections} /></LegalPageChrome>;
+  return (
+    <LegalPageChrome>
+      <LegalDocument
+        kind="terms"
+        title="Terms & Conditions"
+        intro="Terms governing the Avinn website and the proposed one-time purchase licence for the Avinn Offline AI Suite, operated by W4Y (Proprietor: Advait Avinash Khangar)."
+        sections={sections}
+      />
+    </LegalPageChrome>
+  );
 }

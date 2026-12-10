@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { X, CheckCircle2 } from "lucide-react";
 import { usePricing } from "@/components/PricingProvider";
 
@@ -69,16 +70,16 @@ export default function DownloadModal({ open, onClose }: DownloadModalProps) {
 
         <div className="py-5 space-y-3">
           <div className="text-sm text-[var(--lead)]">
-            Includes all six local capabilities with zero monthly fees:
+            Core offline-first capabilities with zero monthly fees:
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs text-[var(--muted)]">
             {[
               "Conversational AI",
+              "AI Image Interpretation",
               "Voice Interaction",
               "Intelligent PC Search",
               "Coding Assistance",
-              "Document Generation",
-              "AI Image Generation",
+              "Local Vision Support",
             ].map((cap) => (
               <div key={cap} className="flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-[#4ade80] shrink-0" />
@@ -89,7 +90,17 @@ export default function DownloadModal({ open, onClose }: DownloadModalProps) {
         </div>
 
         <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] p-4 text-sm leading-relaxed text-[var(--lead)]">
-          Online checkout and software delivery are not connected yet. No payment will be collected here. The displayed regional price is for planning and will be confirmed with applicable taxes before checkout is enabled.
+          Online checkout and software delivery are not connected yet. No payment will be collected here. You can review the full order summary, billing form, and policy requirements on the dedicated purchase page.
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+          <Link
+            href="/purchase"
+            onClick={onClose}
+            className="btn-white"
+          >
+            Go to Purchase Page
+          </Link>
         </div>
       </div>
     </div>

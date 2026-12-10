@@ -95,10 +95,10 @@ function HomePageContent() {
                   Offline AI for your device
                 </h1>
                 <p className="hero-lead">
-                  Intelligence without internet. Avinn brings conversational AI,
-                  voice interaction, intelligent PC search, coding assistance,
-                  document generation, and AI image generation directly to your
-                  computer for {pricing.priceText} one-time.
+                  Intelligence without internet. Avinn brings conversational AI
+                  and local AI image interpretation directly to your desktop
+                  for {pricing.priceText} one-time — without relying on
+                  cloud-based AI services.
                 </p>
                 <div className="cta-row">
                   <button
@@ -327,9 +327,8 @@ function HomePageContent() {
             <div className="section-head-center">
               <h2 className="features-h2">Download to your device</h2>
               <p className="features-p-18">
-                One {pricing.priceText} license. Local conversational AI, voice interaction,
-                PC search, coding, documents, and image generation on your own
-                hardware.
+                One {pricing.priceText} license. Local conversational AI and
+                AI image interpretation on your own hardware.
               </p>
             </div>
 
